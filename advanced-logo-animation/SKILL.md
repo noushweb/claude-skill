@@ -271,7 +271,19 @@ Check these libraries first. Use only sounds whose license allows the user's use
 
 **Avoid:** BBC Sound Effects (non-commercial only), YouTube rips, and any file whose license you cannot confirm.
 
-**Online search option.** If these libraries don't have the right sound, or the user wants more choice, search the web (for example `"<sound type> sound effect CC0 free download"`). Present 3–5 candidates as **link · length · license**, and let the user pick.
+### Sound search tools
+
+Use these to find, choose and place sounds. Check whether each one is installed or connected first. If it isn't, say so and offer its install command; never install anything without asking.
+
+| Tool | What it's for | How to use it |
+|---|---|---|
+| **Openverse** (https://openverse.org) | Searches millions of openly licensed audio files across Freesound, Jamendo, Wikimedia and other sources in one place | Search on the site, or call the API: `https://api.openverse.org/v1/audio/?q=whoosh&license_type=commercial`. Each result carries its license (`cc0`, `by`, `by-sa`…), creator and source URL. For brand work use `license_type=commercial`, and prefer **CC0**; with CC-BY, add the credit. Check the official API docs if parameters change. |
+| **real-sfx skill** (Clipwing) | Places **real recorded** sounds from the user's own library on exact frames of a rendered motion video. Keeps existing music/voice and outputs a new MP4 plus a separate SFX WAV. It does not generate sound. | If it is installed, hand it the rendered MP4, the sync map and the chosen sound files. Install: clone `github.com/Clipwing/skills` and copy `skills/real-sfx` into `~/.claude/skills/`. Needs Python + FFmpeg. |
+| **Earshot** (Leonxlnx, MIT) | Local audio toolkit for agents. Builds sounds from a text description, renders bank SFX with a chosen peak time, ranks or matches candidate files against a description, and critiques sync against the video. Output belongs to the user, with no credit needed. | `earshot make "soft dark whoosh for a logo reveal" -o whoosh.wav` · `earshot sfx render whoosh_fast/crisp -o w.wav --dur 0.8 --apex 0.32` (peak at 0.32 s) · `earshot rank "warm soft impact" a.wav b.wav c.wav` · `earshot critique sting.wav --video logo.mp4`. Install: `uv tool install "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot"` (**not** the PyPI package `earshot`, which is a different project). MCP: `claude mcp add earshot --scope user -- earshot mcp`. |
+
+**Suggested flow:** search Openverse and the free libraries for candidates → `earshot rank` to shortlist them against the mood words → let the user pick → edit and sync (below) → `earshot critique`, or the real-sfx skill, to check placement against the video. Use Earshot's own render or `make` when nothing licensed fits.
+
+**General web search.** If none of the above finds the right sound, search the web (for example `"<sound type> sound effect CC0 free download"`). Present 3–5 candidates as **link · length · license**, and let the user pick.
 
 **Before downloading anything, ask the user**, stating the filename, source and license. Users can also download files themselves and upload them.
 
