@@ -29,3 +29,11 @@ Designs a new AI-native app or audits an existing app or feature: maps users, wo
 ```bash
 cp -R ai-native-product-design ~/.claude/skills/
 ```
+
+## enkay-production-launch-security-checklist
+Pre-launch security, privacy, reliability, deployment and compliance review for websites, web apps, APIs, mobile apps and SaaS. Interviews you phase by phase, records evidence for every check, proposes exact fixes and applies only what you approve, then gives a GO / CONDITIONAL GO / NO-GO launch-readiness report.
+
+### Install
+```bash
+cp -R enkay-production-launch-security-checklist ~/.claude/skills/
+```
